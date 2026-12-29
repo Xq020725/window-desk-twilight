@@ -1,0 +1,40 @@
+name: import-site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-site
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download and unpack site
+        run: |
+          curl -fsSL -o site.zip "https://filebin.net/d8443481c8edf266/package.zip"
+          echo "c3dc0f492ba8a661f5d7d325315cbe0f  site.zip" | md5sum -c -
+          unzip -q site.zip -d unpacked
+          rsync -a unpacked/twilight/ ./
+          rm -rf unpacked site.zip
+          touch .nojekyll
+
+      - name: Commit imported files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Import window desk site (twilight edition)"
+            git push
+          fi
