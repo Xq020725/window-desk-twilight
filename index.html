@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#101c27">
+<meta name="description" content="一张随时可以坐下的窗边书桌。">
+<link rel="icon" href="data:,">
+<title>窗边小书桌 · 纸页</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="objects-v2.css">
+<link rel="stylesheet" href="notebook-v3.css">
+<link rel="stylesheet" href="objects-v3.css">
+<link rel="stylesheet" href="seasons-v3.css">
+<link rel="stylesheet" href="desk-v4.css">
+<style>
+html, body { height: 100%; }
+body { font-family: "Noto Serif SC", "Songti SC", "STSong", "Georgia", serif; }
+#desk { height: 100%; }
+</style>
+<link rel="stylesheet" href="calm.css"></head>
+<body>
+
+<main id="desk" aria-label="虚拟小书桌">
+  <div id="stage" class="stage" aria-label="横向拖动查看书桌">
+    <div id="world" class="world">
+      <img id="duskImage" class="scene" src="assets/lake.webp" alt="蓝调黄昏，湖畔落地窗前的温暖书桌" draggable="false">
+      <img id="nightImage" class="scene night-scene" src="assets/lake.webp" alt="夜雨窗边的书桌" draggable="false">
+      <canvas id="rainCanvas" class="rain" aria-hidden="true"></canvas>
+      <div id="deskSprites"></div>
+      <div id="hotspots" class="hotspots"></div>
+      <div id="candleEffect" class="scene-effect candle-effect" aria-hidden="true"><i></i><b></b></div>
+      <div id="teaEffect" class="scene-effect tea-effect" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div id="plantEffect" class="scene-effect plant-effect" aria-hidden="true"></div>
+      <div id="rabbitEffect" class="scene-effect rabbit-effect" aria-hidden="true"></div>
+      <div id="taskPins" class="scene-pins"></div>
+      <div id="workPins" class="scene-pins"><span></span></div>
+    </div>
+  </div>
+  <div class="vignette"></div>
+  <span class="preview-mark">窗边 · 预览版</span>
+  <nav class="desk-rail" aria-label="书桌快捷操作">
+    <div class="pan-nav"><div class="pan-track" id="panTrack" role="slider" aria-label="书桌横向位置" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0"><div class="pan-thumb" id="panThumb"></div></div></div>
+    <button type="button" class="rail-icon" data-panel="closeDay" aria-label="收桌" title="收桌"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="1.5"/><path d="m4 7 8 6 8-6M4 17l5-5m11 5-5-5"/></svg></button>
+  </nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <section id="objectSurface" class="object-surface" role="dialog" aria-modal="true" aria-label="桌上的物件" hidden>
+    <button class="object-close" id="objectClose" aria-label="关闭物件">×</button>
+    <div id="objectBody" class="object-body"></div>
+    <button class="object-return" id="objectBack">← 回到书桌</button>
+  </section>
+  <section id="sheet" class="sheet" role="dialog" aria-modal="false" aria-labelledby="sheetTitle" hidden>
+    <div class="sheet-grab" id="sheetGrab" role="button" tabindex="0" aria-label="展开或收起面板"><span></span></div>
+    <header class="sheet-head"><div><div class="eyebrow" id="sheetEyebrow">桌上的一角</div><h1 id="sheetTitle"></h1></div><button class="sheet-close" id="sheetClose" aria-label="关闭面板">×</button></header>
+    <div class="sheet-body" id="sheetBody"></div>
+    <footer class="sheet-footer"><button id="backDesk">← 回到书桌</button><span>窗边</span></footer>
+  </section>
+</main>
+<template id="empty"><p class="quiet empty">这里还是空的，慢慢填就好。</p></template>
+
+<script>
+window.__deskConfirm = (() => {
+  const armed = new Map();
+  return (message) => {
+    const now = Date.now();
+    if (now - (armed.get(message) || 0) < 6000) {
+      armed.delete(message);
+      return true;
+    }
+    armed.set(message, now);
+    const el = document.querySelector("#toast");
+    if (el) {
+      el.textContent = message + " 再操作一次确认。";
+      el.classList.add("visible");
+      setTimeout(() => el.classList.remove("visible"), 3600);
+    }
+    return false;
+  };
+})();
+</script>
+<script src="scene-config.js"></script>
+<script src="objects-v2.js"></script>
+<script src="notebook-v3.js"></script>
+<script src="objects-v3.js"></script>
+<script src="desk-v4.js"></script>
+<script src="seasons-v3.js"></script>
+<script src="tin.js"></script>
+<script src="app.js"></script>
+<script src="calm.js"></script></body>
+</html>

@@ -1,0 +1,151 @@
+/* A book on the same window-side desk. A quiet layer, never an app card. */
+#objectBody .nv-layout{--ink:#4b3a29;--paper:#f5eddb;--shadow:#34231888;--hand:"Kaiti SC","STKaiti","KaiTi","楷体","Noto Serif SC","Songti SC",serif;justify-content:center;gap:14px;padding:22px 38px 18px 26px;min-height:100%;font-family:var(--hand);isolation:isolate}
+#objectBody .nv-layout:before{background:radial-gradient(ellipse at 50% 55%,#9a6f3530,#15120e70)}
+.nv-book{position:relative;width:min(760px,83vw);perspective:1450px;isolation:isolate;margin:0 auto;filter:drop-shadow(0 18px 23px #130c0780);touch-action:none}
+.nv-wood-shadow{position:absolute;inset:8% -5% -8%;border-radius:32%;background:radial-gradient(ellipse,#1c100782,transparent 65%);z-index:-1}
+.nv-binding{min-height:clamp(410px,62dvh,620px);position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr;background:#415343;border:5px solid #42533e;border-radius:9px 14px 13px 8px;box-shadow:0 3px 0 1px #c6b89b,0 6px 0 #e3d5bc,0 8px 0 #cbb799,0 12px 0 #314232,0 16px 18px #130e096b;transform-style:preserve-3d}
+.nv-paper,.nv-left-sheet{position:relative;min-width:0;color:var(--ink);background-color:var(--paper);background-image:linear-gradient(90deg,#7d623d47,transparent 12%,#fffdf01a 43%,#a7834d14 100%),repeating-linear-gradient(113deg,#5c472303 0px 1px,transparent 1px 3px),radial-gradient(ellipse at 32% 16%,#fffdf4 8%,#f3ead8 88%);padding:clamp(22px,3vw,45px);min-height:100%;box-sizing:border-box;display:flex;flex-direction:column}
+.nv-left-sheet{border-radius:3px 1px 1px 7px;box-shadow:inset -2px 0 8px #65462755;background-image:linear-gradient(90deg,#b4976b22,transparent 18%,transparent 87%,#90704866),repeating-linear-gradient(113deg,#7b634008 0 1px,transparent 1px 3px),radial-gradient(ellipse at 24% 18%,#fffaf0,#f3e8d4)}
+.nv-paper{border-radius:1px 9px 8px 2px;box-shadow:inset 3px 0 8px #664b3035;overflow:visible;padding-bottom:30px}
+.nv-paper header{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.nv-page-label{font-size:clamp(25px,3.5vw,40px);line-height:1.22;font-weight:500;letter-spacing:.12em;text-shadow:.4px .6px #765b3a45}
+.nv-date,.nv-quiet-date{font-size:12px;letter-spacing:.08em;color:#99836b}
+.nv-left-journal{margin:auto 0 16%;color:#9d886b;transform:rotate(-2deg)}
+.nv-left-journal small{letter-spacing:.25em;font-size:11px}.nv-left-journal p{font-size:clamp(17px,2.3vw,28px);line-height:1.5}
+.nv-left-rule{width:35px;height:1px;background:#ae9874;margin-top:18px}
+.nv-ring-row{position:absolute;left:50%;top:8%;bottom:8%;transform:translateX(-50%);width:8%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;pointer-events:none;z-index:2}
+.nv-ring-row i{height:9px;width:46%;border-radius:50%;border:2px solid #998168;border-top-color:#e4d5af;border-left-color:#c8b690;border-bottom-color:#5a4631;box-shadow:0 1px 1px #644e3c9b;background:linear-gradient(0deg,#24190e42,transparent);transform:rotate(-7deg)}
+.nv-index{position:absolute;top:7%;left:calc(100% - 1px);display:flex;flex-direction:column;align-items:flex-start;gap:8px;z-index:5}
+#objectBody .nv-tab{font-family:var(--hand);border:0;border-radius:1px 6px 6px 0;padding:9px 7px;min-width:31px;max-width:39px;color:#44392d;background:var(--tag);box-shadow:inset 3px 0 5px #64574129,1px 2px 4px #1c140c4f;writing-mode:vertical-rl;letter-spacing:.12em;font-size:16px;transition:transform .25s,filter .25s;touch-action:manipulation;overflow-wrap:anywhere}
+#objectBody .nv-tab.selected{transform:translateX(7px);filter:brightness(1.10);box-shadow:inset 2px 0 4px #64574124,3px 4px 5px #20140b55}
+.nv-subtabs{display:flex;align-items:center;gap:4px;max-width:100%;overflow-x:auto;padding:14px 0 8px;font-family:var(--hand);scrollbar-width:thin}
+#objectBody .nv-subtabs button{flex:none;border:0;padding:4px 7px;border-radius:2px;background:#e2d4b44a;font-size:11px;color:#7a674c;box-shadow:none}
+#objectBody .nv-subtabs .is-current{background:#d9c5a4;color:#57402c}
+#objectBody .nv-ink-input{font-family:var(--hand);font-size:clamp(18px,2vw,23px);letter-spacing:.035em;line-height:32px;border:0;border-radius:0;padding:0 0 2px;width:100%;min-height:180px;flex:1;resize:none;color:#51412e;caret-color:#745b39;background:repeating-linear-gradient(transparent 0 30px,#9d896443 30px 31px,transparent 31px 32px);outline:none;box-shadow:none;overflow:auto;touch-action:pan-y;-webkit-text-size-adjust:100%}
+#objectBody .nv-ink-input::placeholder{color:#9e8d75;font-style:normal}
+.nv-page-foot{display:flex;justify-content:space-between;gap:12px;color:#9d896f;letter-spacing:.06em;font-size:11px;padding-top:6px;min-height:22px}
+.nv-writing-tools{display:flex;gap:10px;align-items:center;padding:7px 0 4px}
+#objectBody .nv-writing-tools button,.nv-file{font:13px var(--hand);color:#71543b;border:1px solid #bc9b7680;padding:5px 10px;background:#fff8e958;border-radius:3px;cursor:pointer;box-shadow:none}
+.nv-file input{position:absolute;clip:rect(0 0 0 0);width:1px;height:1px;opacity:0}.nv-file:focus-within{outline:2px solid #7f8d69}
+#objectBody .nv-corner{position:absolute;bottom:0;right:0;width:42px;height:42px;clip-path:polygon(100% 0,0 100%,100% 100%);border:0;border-radius:0;background:linear-gradient(135deg,#cdbd9d44 49%,#d3c6ab 50%,#b9a585);box-shadow:none;transition:width .25s,height .25s;z-index:4}
+#objectBody .nv-corner.folded{width:56px;height:56px;background:linear-gradient(135deg,#78694354 49%,#f8f0db 50%,#decaa3 86%);filter:drop-shadow(0 2px 2px #4e321a)}
+.nv-flower{position:absolute;left:17%;bottom:-17px;width:30px;height:87px;transform:rotate(-12deg);z-index:2;pointer-events:none}
+.nv-flower i{display:block;position:absolute;width:2px;height:67px;background:linear-gradient(#9a9861,#68794d);left:15px;top:19px;transform:rotate(6deg)}
+.nv-flower b{display:block;position:absolute;width:13px;height:24px;top:35px;left:2px;background:linear-gradient(45deg,#75865c,#afae72);border-radius:80% 5% 80% 10%;transform:rotate(-40deg)}
+.nv-flower em{display:block;position:absolute;width:12px;height:21px;top:52px;right:1px;background:linear-gradient(45deg,#849262,#b8b275);border-radius:5% 80% 10% 80%;transform:rotate(20deg)}
+.nv-flower s{display:block;position:absolute;left:5px;top:5px;width:20px;height:24px;border-radius:35% 65% 45% 55%;background:radial-gradient(circle at center,#b38b51 0 19%,#c8b485 23% 35%,transparent 37%),radial-gradient(ellipse at 50% 23%,#d9bf9d 0 27%,transparent 29%),radial-gradient(ellipse at 80% 53%,#d5b597 0 27%,transparent 29%),radial-gradient(ellipse at 20% 55%,#cfb38d 0 30%,transparent 32%),radial-gradient(ellipse at 53% 80%,#d6bf9d 0 28%,transparent 31%)}
+.nv-left-sheet .nv-flower{bottom:20px;left:18%;transform:rotate(-32deg) scale(1.5);opacity:.82}
+#objectBody .nv-cover{position:absolute;left:50%;top:0;width:50%;height:100%;min-width:0;min-height:0;z-index:9;display:flex;align-items:center;justify-content:center;transform-origin:left center;transform-style:preserve-3d;border:0!important;border-radius:4px 11px 11px 3px!important;color:#d3bb94;background:linear-gradient(90deg,#24372a 0,#4a5d43 7%,#465b45 68%,#344937 100%),repeating-linear-gradient(90deg,#b1a38a08 0 1px,#0f28160a 1px 3px);background-blend-mode:normal,multiply;box-shadow:inset 2px 0 6px #132921b5,inset -3px 0 8px #1e3728a0,4px 4px 0 #b8a580,8px 10px 12px #1f1b12ae;backface-visibility:hidden;transition:none;isolation:isolate}
+#objectBody .nv-cover:before{content:'';position:absolute;inset:0;border-radius:inherit;opacity:.4;background:repeating-linear-gradient(0deg,#b5b49318 0 1px,#0d27140a 1px 3px),repeating-linear-gradient(90deg,#c4b99d15 0 1px,#0d2c1710 1px 3px);mix-blend-mode:soft-light;pointer-events:none}
+.nv-cover-text{position:relative;text-align:center;color:#e1cba3;letter-spacing:.18em;line-height:2;font-family:var(--hand);text-shadow:0 1px #14261a}
+.nv-cover-text span{display:block;font-size:clamp(25px,4vw,43px)}.nv-cover-text small{display:block;font:10px Georgia,serif;letter-spacing:.12em}.nv-cover-text i{display:block;width:28px;height:1px;background:#d6bb8866;margin:24px auto}
+.nv-cover-band{position:absolute;right:9%;top:0;bottom:0;width:9px;background:repeating-linear-gradient(0deg,#323a29 0 1px,#5b6641 1px 3px);box-shadow:-2px 0 2px #253829}
+.nv-cover-stitch{position:absolute;inset:9px;border:1px dashed #d0ba8b3d;border-radius:7px;pointer-events:none}
+.nv-closed{width:min(420px,66vw);margin:auto}.nv-closed .nv-binding{grid-template-columns:1fr;min-height:clamp(375px,58dvh,575px)}.nv-closed .nv-left-sheet,.nv-closed .nv-paper,.nv-closed .nv-ring-row,.nv-closed .nv-index,.nv-closed .nv-decor-zone{visibility:hidden;pointer-events:none}
+#objectBody .nv-closed .nv-cover{width:100%;left:0;transform:rotate(-2deg);transform-origin:0 50%}
+#objectBody .nv-open .nv-cover{opacity:0;pointer-events:none;transform:rotateY(-179deg)}
+#objectBody .nv-cover .nv-flower{z-index:-1;left:12%}
+#objectBody .nv-cover.nv-opening,.nv-cover .nv-flower{opacity:1}
+.nv-open.nv-opening .nv-cover,.nv-open.nv-opening .nv-cover-text{opacity:1}
+.nv-open.nv-opening,.nv-open.nv-close{animation:none}
+.nv-open.nv-opening #unused{display:none}
+#objectBody .nv-open.nv-opening .nv-cover{animation:nv-cover-open .85s cubic-bezier(.21,.72,.22,1) both}
+@keyframes nv-cover-open{0%{opacity:1;transform:rotateY(0)}85%{opacity:1;transform:rotateY(-165deg)}100%{transform:rotateY(-180deg);opacity:0}}
+.nv-closed.nv-close .nv-cover{animation:nv-cover-close .65s cubic-bezier(.2,.65,.22,1) both}
+@keyframes nv-cover-close{from{transform:rotateY(-85deg);opacity:.4}to{transform:rotateY(0) rotate(-2deg);opacity:1}}
+.nv-turn-sheet{position:absolute;left:50%;right:0;top:0;bottom:0;z-index:7;transform-origin:0 50%;pointer-events:none;display:none;background:linear-gradient(90deg,#b49f7b,#f3ead5 15%,#fffbef 75%,#d7c39e);box-shadow:2px 5px 7px #3b2a1955;border-radius:1px 7px 7px 1px;transform-style:preserve-3d}
+.nv-turn-sheet i,.nv-turn-sheet b,.nv-turn-sheet s{position:absolute;right:0;top:0;bottom:0;width:20%;background:linear-gradient(90deg,#f8efdf,#c6ad7d60,#fff3da);transform-origin:left center;border-radius:inherit}
+.nv-turn-sheet b{width:13%}.nv-turn-sheet s{width:7%}
+.nv-forward .nv-turn-sheet,.nv-backward .nv-turn-sheet,.nv-dragging .nv-turn-sheet{display:block}
+.nv-forward .nv-turn-sheet{animation:nv-paper-forward .65s cubic-bezier(.2,.7,.22,1) both}
+.nv-backward .nv-turn-sheet{animation:nv-paper-backward .65s cubic-bezier(.2,.7,.22,1) both}
+.nv-dragging .nv-turn-sheet{transform:rotateY(var(--turn-drag,0deg));opacity:.92}
+.nv-forward .nv-turn-sheet i,.nv-backward .nv-turn-sheet i{animation:nv-curl .65s both}.nv-forward .nv-turn-sheet b,.nv-backward .nv-turn-sheet b{animation:nv-curl .65s .03s both}.nv-forward .nv-turn-sheet s,.nv-backward .nv-turn-sheet s{animation:nv-curl .65s .04s both}
+@keyframes nv-curl{0%,100%{transform:rotateY(0)}50%{transform:rotateY(-32deg)}}
+@keyframes nv-paper-forward{0%{transform:rotateY(0);opacity:1}92%{opacity:1}100%{transform:rotateY(-180deg);opacity:0}}
+@keyframes nv-paper-backward{0%{transform:rotateY(-180deg);opacity:1}92%{opacity:1}100%{transform:rotateY(0);opacity:0}}
+.nv-controls,.nv-tool-panel{display:flex;gap:5px;justify-content:center;align-items:center;flex-wrap:wrap;min-height:38px;font-family:var(--hand);margin-top:8px}
+#objectBody .nv-controls[hidden]{display:none}
+#objectBody .nv-controls button,#objectBody .nv-tool-panel button{font-family:var(--hand);border:1px solid #ccbfa75e;background:#f6ead31c;color:#f4e8cc;padding:6px 10px;border-radius:3px;box-shadow:none;font-size:13px;line-height:1.2;min-height:32px}
+#objectBody .nv-controls button[aria-pressed=true]{color:#e7cea2;background:#b1b88f35}
+.nv-tool-panel{background:#eaddcdd9;color:#594731;padding:9px 11px;border-radius:6px;max-width:100%;font-size:12px;box-shadow:0 4px 14px #17100754}
+#objectBody .nv-tool-panel button{color:#6e5739;background:#e2d2b280;border-color:#9b865d44}
+.nv-tool-panel input{width:90px;border:0;border-bottom:1px solid #b19a76;background:#fffcf0a1;font:inherit;color:#594731;padding:7px}
+.nv-tool-panel input[type=color]{width:33px;height:29px;padding:1px;border:0}
+.nv-decor-zone{position:absolute;left:6%;right:52%;top:17%;bottom:10%;pointer-events:none;z-index:6}
+.nv-decor{position:absolute;left:var(--x);top:var(--y);transform:rotate(var(--r));pointer-events:auto;touch-action:none;cursor:grab;min-width:60px;min-height:33px;box-shadow:1px 3px 4px #40341d29}
+.nv-decor textarea{touch-action:pan-y;cursor:text}
+#objectBody .nv-remove{position:absolute;right:-9px;top:-9px;border:0;box-shadow:none;border-radius:50%;font-size:14px;line-height:1;width:22px;height:22px;color:#503829;background:#f4ead5db;padding:0;z-index:2;opacity:.75}
+.nv-note{background:#eddfa3;width:115px;height:90px;padding:14px 9px 7px;box-shadow:1px 3px 6px #6d57343d,0 -4px #dfce92 inset}
+#objectBody .nv-sticky-editor{font-family:var(--hand);font-size:14px;line-height:18px;width:100%;height:100%;resize:none;outline:0;color:#5e4e31;background:transparent;border:0}
+.nv-drag-grip{position:absolute;top:0;left:0;right:0;height:12px;cursor:grab}
+.nv-tape{width:82px;height:27px;background:repeating-linear-gradient(45deg,#9cac7c80 0 8px,#f4e8bc90 8px 13px);clip-path:polygon(2% 0,95% 0,98% 8%,95% 18%,100% 30%,95% 45%,100% 61%,94% 82%,98% 100%,1% 100%,4% 81%,0 67%,6% 51%,0 40%,5% 19%)}
+.nv-tape .nv-remove{top:0;right:1px;width:17px;height:17px}
+.nv-sticker{min-width:54px;min-height:54px;border-radius:50%;background:#ece7cd;border:2px solid #a8b29a;color:#7d946b;text-align:center;font-size:38px;line-height:50px}
+.nv-photo{width:105px;padding:5px 5px 15px;background:#f9f1e2}.nv-photo img{width:100%;height:75px;object-fit:cover}
+.nv-stamp{background:transparent;box-shadow:none;color:#a34e40;border:2px solid #a86556;min-width:90px;border-radius:4px;font-size:13px;font-family:var(--hand);padding:7px;text-align:center;opacity:.84}
+@media(max-width:640px){
+#objectBody .nv-layout{padding:14px 42px 14px 15px;justify-content:center;gap:11px}
+.nv-book{width:min(100%,345px);perspective:1200px;max-width:none}
+/* Left-bound book: cloth spine on the left, page stack on the right. */
+.nv-binding{grid-template-columns:1fr;min-height:clamp(400px,60dvh,525px);border-radius:5px 10px 10px 5px;border-width:4px;border-left-width:13px;border-left-color:#37493a;background:linear-gradient(90deg,#2e4033 0 9px,#415343 13px)}
+.nv-binding:before{content:'';position:absolute;left:5px;top:3%;bottom:3%;width:2px;background:repeating-linear-gradient(#d8c49a88 0 7px,transparent 7px 14px);z-index:3;pointer-events:none}
+.nv-left-sheet{display:none}
+.nv-paper{padding:28px 18px 30px 24px;background-image:linear-gradient(90deg,#7d623d59,transparent 9%,#fffdf01a 40%,#a7834d14 100%),repeating-linear-gradient(112deg,#53432108 0 1px,transparent 1px 3px),radial-gradient(at 28% 18%,#fffdf2,#f0e4cf);border-radius:2px 7px 7px 2px;box-shadow:inset 10px 0 14px -8px #5f452a66,2px 0 0 #e8dcc0,4px 0 0 #d9c9a8,6px 1px 3px #3b2a1940}
+.nv-ring-row{display:none}
+.nv-page-label{font-size:28px}
+.nv-index{top:8%;gap:6px}
+#objectBody .nv-tab{font-size:15px;min-width:28px;padding:7px 6px;letter-spacing:.09em}
+#objectBody .nv-tab.selected{transform:translateX(5px)}
+#objectBody .nv-ink-input{font-size:19px;min-height:167px;line-height:30px;background:repeating-linear-gradient(transparent 0 28px,#9d896446 28px 29px,transparent 29px 30px)}
+.nv-subtabs{padding-top:10px;min-height:30px}
+.nv-controls{gap:4px;max-width:calc(100vw - 28px);margin-left:20px;margin-top:8px;flex-wrap:nowrap}
+#objectBody .nv-controls button{padding:7px 6px;font-size:12px;white-space:nowrap;min-height:36px}
+.nv-tool-panel{margin-left:20px}
+.nv-decor-zone{left:8%;right:8%;top:auto;bottom:7%;height:25%}
+.nv-decor{max-height:85px}
+.nv-note{width:94px;height:69px}
+.nv-photo{width:82px}.nv-photo img{height:52px}
+.nv-closed{width:min(80%,300px)}
+.nv-closed .nv-binding{min-height:clamp(360px,55dvh,480px)}
+/* Cover flips open to the left around the spine, like a real book. */
+#objectBody .nv-cover{left:0;width:100%;transform-origin:0 50%;border-radius:5px 10px 10px 5px!important}
+#objectBody .nv-open .nv-cover{transform:rotateY(-179deg)}
+#objectBody .nv-closed .nv-cover{transform:rotate(-2deg)}
+#objectBody .nv-open.nv-opening .nv-cover{animation:nv-cover-open .85s cubic-bezier(.21,.72,.22,1) both}
+/* Page turn: sheet bends around the left spine, corner strips curl. */
+.nv-turn-sheet{left:0;top:0;right:0;bottom:0;transform-origin:0 50%;background:linear-gradient(90deg,#a98f66,#f3ead5 13%,#fffbef 72%,#d7c39e);border-radius:2px 7px 7px 2px}
+.nv-forward .nv-turn-sheet{animation:nv-paper-forward .65s cubic-bezier(.2,.7,.22,1) both}
+.nv-backward .nv-turn-sheet{animation:nv-paper-backward .65s cubic-bezier(.2,.7,.22,1) both}
+.nv-dragging .nv-turn-sheet{transform:rotateY(var(--turn-drag,0deg));opacity:.94}
+}
+@media(max-width:360px){#objectBody .nv-layout{padding-left:10px;padding-right:38px}.nv-paper{padding-left:14px;padding-right:12px}.nv-index{gap:5px}#objectBody .nv-controls button{font-size:11px;padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){#objectBody .nv-cover,.nv-turn-sheet,.nv-turn-sheet *{animation-duration:.001s!important;transition:none!important}}
+.nv-tape{clip-path:none;border-radius:1px}
+/* Keep native paper editor scrolling; only the sheet edges handle page-turn gestures. */
+.nv-book{touch-action:pan-y}
+.nv-paper header,.nv-page-foot,.nv-left-sheet,.nv-ring-row{touch-action:none}
+.nv-closed .nv-left-sheet,.nv-closed .nv-paper{display:none}
+#desk.night #objectBody .nv-cover{background:linear-gradient(90deg,#25372b,#455744 8%,#405740 68%,#2e4433),repeating-linear-gradient(90deg,#b1a38a08 0 1px,#0f28160a 1px 3px)}
+#objectBody .nv-tool-panel input{font-size:16px}
+#objectBody .nv-sticky-editor{font-size:16px}
+/* Ma Shan Zheng (Google Fonts), SIL OFL 1.1. Local only; no remote font calls. */
+@font-face{font-family:"Desk Ink";src:url("assets/notebook-handwriting.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+#objectBody .nv-layout{--hand:"Desk Ink","Kaiti SC","STKaiti","KaiTi","楷体","Noto Serif SC","Songti SC",serif}
+
+/* Tactile navigation strip stays below the paper and uses warm ink on parchment. */
+#objectBody .nv-controls{padding:3px 6px;border-radius:11px;background:#efe3cdd9;box-shadow:0 6px 19px #0f100c35}
+#objectBody .nv-controls button{background:transparent;border:0!important;color:#56422d;box-shadow:none!important;font-size:14px;min-height:40px;padding:7px 8px}
+#objectBody .nv-controls button:hover,#objectBody .nv-controls button[aria-expanded="true"],#objectBody .nv-controls button[aria-pressed="true"]{background:#d4bf9480;color:#48331e}
+@media(max-width:640px){#objectBody .nv-controls{gap:2px;padding:3px;max-width:calc(100vw - 24px);margin-left:16px}#objectBody .nv-controls button{font-size:13px;padding:6px;min-height:38px}}
+@media(max-width:360px){#objectBody .nv-controls button{font-size:12px;padding:5px}}
+
+/* 纸上小物整页摆放（2026-12-29 小乔：只能放在下面，不能整页）：
+   拖放区铺满整页，标题/书写区之上也能放；小物自身仍可拖走取下。 */
+.nv-decor-zone{left:2.5%;right:2.5%;top:1.5%;bottom:1.5%}
+@media(max-width:640px){.nv-decor-zone{left:2.5%;right:2.5%;top:1.5%;bottom:1.5%;height:auto}}
+.nv-decor{cursor:grab}
+.nv-decor.dragging{cursor:grabbing;box-shadow:2px 7px 12px #40341d40;z-index:3}
+.nv-drag-grip{height:22px;z-index:1;background:radial-gradient(circle at calc(50% - 9px) 8px,#8a735055 1.6px,transparent 2.2px),radial-gradient(circle at 50% 8px,#8a735055 1.6px,transparent 2.2px),radial-gradient(circle at calc(50% + 9px) 8px,#8a735055 1.6px,transparent 2.2px);touch-action:none}
+#objectBody .nv-sticky-editor{margin-top:9px;height:calc(100% - 9px)}
+.nv-photo img{-webkit-user-drag:none;user-select:none}

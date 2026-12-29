@@ -1,0 +1,61 @@
+window.DESK_HOTSPOTS={
+ works:{w:.064,h:.40,x:.05,y:.25},
+ computer:{w:.16,h:.36,x:.155,y:.46},
+ drawer:{w:.18,h:.11,x:.127,y:.945},
+ drawer2:{w:.23,h:.11,x:.375,y:.945},
+ drawer3:{w:.23,h:.11,x:.625,y:.945},
+ drawer4:{w:.18,h:.11,x:.87,y:.945},
+ candle:{w:.045,h:.127,x:.338,y:.615},
+ cd:{w:.045,h:.16,x:.312,y:.70},
+ notebook:{w:.17,h:.135,x:.454,y:.762},
+ excerpts:{w:.13,h:.135,x:.598,y:.70},
+ tasks:{w:.20,h:.23,x:.762,y:.25},
+ letter:{w:.065,h:.065,x:.572,y:.842},
+ tea:{w:.045,h:.105,x:.728,y:.665},
+ plant:{w:.058,h:.189,x:.852,y:.505},
+ rabbit:{w:.052,h:.23,x:.812,y:.695},
+ lamp:{w:.04,h:.263,x:.262,y:.50},
+ calendar:{w:.04,h:.154,x:.662,y:.71},
+ bookshelf:{w:.058,h:.208,x:.942,y:.525}
+};
+window.DESK_SCENE_RATIO=3;
+window.DESK_EFFECTS={candle:{x:.335,y:.545},tea:{x:.74,y:.615},plant:{x:.895,y:.46},rabbit:{x:.88,y:.66}};
+window.DESK_TAGS={tasks:[{x:.713,y:.24},{x:.753,y:.245},{x:.792,y:.245},{x:.831,y:.24}],works:[{x:.047,y:.125},{x:.047,y:.25},{x:.047,y:.379}]};
+window.DESK_EAR={x:.882,y:.545,w:.045,h:.24};
+window.DESK_MOBILE_CONFIG={
+ ratio:1.5,dusk:'assets/lake.webp',night:'assets/lake.webp',
+ hotspots:{
+  works:{w:.064,h:.23,x:.05,y:.439},
+  computer:{w:.16,h:.20,x:.16,y:.543},
+  drawer:{w:.18,h:.09,x:.126,y:.808},
+  drawer2:{w:.23,h:.09,x:.375,y:.808},
+  drawer3:{w:.23,h:.09,x:.625,y:.808},
+  drawer4:{w:.18,h:.09,x:.87,y:.808},
+  candle:{w:.085,h:.12,x:.35,y:.625},
+  cd:{w:.082,h:.145,x:.308,y:.68},
+  notebook:{w:.17,h:.08,x:.4575,y:.683},
+  excerpts:{w:.13,h:.082,x:.603,y:.649},
+  tasks:{w:.20,h:.115,x:.772,y:.428},
+  letter:{w:.065,h:.05,x:.579,y:.725},
+  tea:{w:.082,h:.096,x:.725,y:.645},
+  plant:{w:.105,h:.171,x:.855,y:.545},
+  rabbit:{w:.095,h:.21,x:.815,y:.635},
+  lamp:{w:.075,h:.246,x:.262,y:.50},
+  calendar:{w:.075,h:.144,x:.655,y:.70},
+  bookshelf:{w:.11,h:.197,x:.945,y:.52}
+ },
+ effects:{candle:{x:.35,y:.568},tea:{x:.75,y:.618},plant:{x:.89,y:.535},rabbit:{x:.855,y:.635}},
+ tags:{tasks:[{x:.715,y:.423},{x:.751,y:.433},{x:.79,y:.434},{x:.828,y:.422}],works:[{x:.049,y:.368},{x:.05,y:.431},{x:.051,y:.493}]},
+ ear:{x:.868,y:.578,w:.048,h:.13},
+ rainTransform:{offset:.30,scale:.5}
+};
+const lake=window.DESK_MOBILE_CONFIG;
+lake.dusk=lake.night='assets/lake.webp';
+Object.assign(lake.hotspots,{
+ notebook:{x:.456,y:.693,w:.112,h:.116},excerpts:{x:.6,y:.66,w:.15,h:.088},letter:{x:.578,y:.735,w:.10,h:.052},
+ tasks:{x:.789,y:.404,w:.252,h:.11},computer:{x:.159,y:.572,w:.17,h:.24}
+});
+lake.tags.tasks=[.715,.753,.792,.829].map((x,i)=>({x,y:i===0||i===3?.443:.455}));
+window.DESK_SCENE_RATIO=1.5;
+window.DESK_HOTSPOTS=structuredClone(lake.hotspots);
+window.DESK_TAGS=lake.tags;

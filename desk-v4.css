@@ -1,0 +1,221 @@
+/* 2026-12-29 小乔新增：桌面小物件 sprite 层（长按拖动摆桌）、黄铜台灯开关、
+   台历纪念日、书架、饮品/杯款选择与自己泡、盆栽浇水生长。 */
+#deskSprites{position:absolute;inset:0;z-index:2;pointer-events:none}
+.desk-sprite{position:absolute;transform:translate(-50%,-50%);pointer-events:none;touch-action:pan-y;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.sprite-hit{position:absolute;inset:6% 17%;pointer-events:auto;background:none!important;border:0!important;padding:0!important;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.desk-sprite[data-obj="lamp"] .sprite-hit{inset:2% 24%}
+.desk-sprite[data-obj="bookshelf"] .sprite-hit{inset:4% 10%}
+.desk-sprite>img{position:relative;z-index:1;display:block;width:100%;height:auto;pointer-events:none;filter:drop-shadow(0 6px 7px rgba(20,10,4,.45));transition:filter .5s,transform .25s}
+#desk.night .desk-sprite>img{filter:drop-shadow(0 6px 7px rgba(0,0,0,.55)) brightness(.82) saturate(.9)}
+.desk-sprite.lifting{z-index:40!important}
+.desk-sprite.lifting>img{transform:translateY(-4%) scale(1.06);filter:drop-shadow(0 16px 14px rgba(15,8,3,.55))}
+.desk-sprite .sprite-shadow{position:absolute;left:8%;right:8%;bottom:-2%;height:9%;border-radius:50%;background:radial-gradient(ellipse,rgba(25,12,4,.5),transparent 70%);pointer-events:none}
+.rabbit-effect{display:none!important}
+#plantSwap{display:none!important}
+/* 台灯光晕 */
+.lamp-glow{position:absolute;z-index:0;left:50%;top:16%;width:340%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(circle,rgba(255,196,110,.5) 0%,rgba(255,170,80,.22) 34%,transparent 68%);mix-blend-mode:screen}
+.lamp-pool{position:absolute;z-index:0;left:50%;bottom:-6%;width:300%;height:46%;transform:translateX(-50%);border-radius:50%;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(ellipse,rgba(255,190,105,.42),transparent 70%);mix-blend-mode:screen}
+.desk-sprite[data-obj="lamp"].on .lamp-glow,.desk-sprite[data-obj="lamp"].on .lamp-pool{opacity:1}
+.desk-sprite[data-obj="lamp"]:not(.on)>img{filter:drop-shadow(0 6px 7px rgba(20,10,4,.45)) brightness(.62) saturate(.75)}
+#desk.night .desk-sprite[data-obj="lamp"]:not(.on)>img{filter:drop-shadow(0 6px 7px rgba(0,0,0,.55)) brightness(.5) saturate(.7)}
+/* 蜡烛火焰 */
+.sprite-flame{position:absolute;z-index:3;left:34%;top:6%;width:11%;aspect-ratio:.55;transform:translate(-50%,-100%);border-radius:50% 50% 44% 44%/62% 55% 45% 38%;background:radial-gradient(ellipse at 50% 80%,#fff6c8,#ffd667 45%,#eaa44b 62%,transparent 80%);opacity:0;pointer-events:none;filter:drop-shadow(0 0 9px #ffbe64)}
+.sprite-flame::after{content:'';position:absolute;inset:-190% -260%;border-radius:50%;background:radial-gradient(circle,rgba(255,180,90,.4),transparent 68%)}
+.desk-sprite[data-obj="candle"].lit .sprite-flame{opacity:1;animation:v3-flame .9s infinite ease-in-out alternate}
+/* 杯子液面与热气 */
+.sprite-liquid{position:absolute;z-index:3;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;transition:background .5s,opacity .5s}
+.sprite-steam{position:absolute;z-index:3;transform:translate(-50%,-100%);width:34%;height:52%;pointer-events:none;opacity:0;transition:opacity .6s}
+.sprite-steam i{position:absolute;bottom:0;width:22%;height:100%;border-left:2px solid rgba(240,235,220,.75);border-radius:50%;filter:blur(1px);animation:steam 3s infinite ease-out}
+.sprite-steam i:nth-child(2){left:38%;animation-delay:1s}
+.sprite-steam i:nth-child(3){left:72%;animation-delay:1.8s}
+.desk-sprite[data-obj="tea"].hot .sprite-steam{opacity:.9}
+.desk-sprite[data-obj="tea"].hot.steam-strong .sprite-steam{opacity:1;transform:translate(-50%,-100%) scale(1.18)}
+/* 台历小面倒数 */
+.sprite-cal-text{position:absolute;z-index:3;left:21%;top:24%;width:60%;text-align:center;color:#6b4f30;pointer-events:none;line-height:1.35;font-family:"Songti SC","STSong",serif}
+.sprite-cal-text b{display:block;font-weight:600}
+.sprite-cal-text span{opacity:.75}
+/* 书架小书脊 */
+.sprite-books{position:absolute;z-index:3;inset:0;pointer-events:none}
+.sprite-books .srow{position:absolute;left:13%;width:74%;display:flex;align-items:flex-end;gap:1.5%}
+.sprite-books .sbook{flex:0 0 auto;border-radius:1px 1px 0 0;box-shadow:inset -1px 0 rgba(0,0,0,.25)}
+/* CD 旋转标记 */
+.sprite-cd-dot{position:absolute;z-index:3;left:50%;top:26%;width:5%;aspect-ratio:1;border-radius:50%;background:#b88e56;box-shadow:0 0 4px #7a5c33;opacity:0;pointer-events:none;transform-origin:50% 480%}
+.desk-sprite[data-obj="cd"].playing .sprite-cd-dot{opacity:1;animation:v4-cd-orbit 3.6s linear infinite}
+@keyframes v4-cd-orbit{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+#deskLayoutReset{flex:0 0 auto;width:32px;height:32px;border-radius:50%;display:none;place-items:center;color:#f2e9d9cc;background:transparent;border:1px solid transparent;padding:0}
+#deskLayoutReset.show{display:grid}
+#deskLayoutReset svg{width:16px;height:16px}
+@media(prefers-reduced-motion:reduce){.desk-sprite[data-obj="cd"].playing .sprite-cd-dot{animation-duration:14s}}
+
+/* ---- 近景通用 ---- */
+#objectBody .v4-view{padding:0;gap:0;justify-content:center}
+#objectBody .v4-view::before{display:none}
+.v4-figure{margin:0;width:min(560px,100vw);display:flex;flex-direction:column;align-items:center;gap:10px}
+.v4-stage{position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;mask-image:linear-gradient(180deg,transparent,black 4%,black 96%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,black 4%,black 96%,transparent)}
+.v4-stage>img.v4-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#desk.night .v4-stage>img.v4-photo{filter:brightness(.8) saturate(.9)}
+.v4-caption{color:#f6ebd5d9;font-size:13px;text-shadow:0 1px 8px #0009;text-align:center;padding:0 18px;line-height:1.6}
+.v4-chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+#objectBody .v4-chips button{min-height:34px;padding:5px 13px!important;border-radius:17px;border:1px solid #e9c98f4d!important;background:rgba(43,30,20,.55)!important;color:#f1e2c4;font-size:13px;letter-spacing:.05em;backdrop-filter:blur(4px)}
+#objectBody .v4-chips button.current{background:rgba(184,142,86,.88)!important;color:#fff6e2;border-color:#e9c98f!important}
+.v4-stage .v4-chips{position:absolute;left:0;right:0;z-index:6}
+.v4-chips.top{top:9%}
+.v4-chips.second{top:16.5%}
+
+/* 台灯近景 */
+.v4-lamp-glow{position:absolute;left:57%;top:24%;width:88%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(circle,rgba(255,200,115,.55),rgba(255,170,80,.2) 42%,transparent 70%);mix-blend-mode:screen;z-index:2}
+.v4-stage.lamp-on .v4-lamp-glow{opacity:1}
+.v4-stage:not(.lamp-on)>img.v4-photo{filter:brightness(.66) saturate(.8)}
+#desk.night .v4-stage:not(.lamp-on)>img.v4-photo{filter:brightness(.52) saturate(.72)}
+.v4-lamp-switch{position:absolute;left:38%;top:8%;width:38%;height:34%;z-index:5;background:none!important;border:0!important;padding:0!important;cursor:pointer}
+
+/* 台历近景 */
+.v4-cal-paper{position:absolute;left:11%;top:14.5%;width:66%;height:63%;transform:rotate(-.6deg);background:linear-gradient(172deg,#f8efdb,#f1e3c6);border-radius:3px;box-shadow:0 10px 26px rgba(30,18,6,.35);color:#5d4630;padding:4.5% 5% 3%;display:flex;flex-direction:column;font-family:"Songti SC","STSong",serif;z-index:3}
+.v4-cal-head{display:flex;align-items:center;justify-content:space-between}
+.v4-cal-head b{font-size:19px;letter-spacing:.14em;font-weight:600}
+#objectBody .v4-cal-head button{width:34px;height:34px;border-radius:50%;border:1px solid #b88e5655!important;background:#fff8ea88!important;color:#7a5c33;font-size:17px;padding:0!important}
+.v4-cal-count{text-align:center;font-size:12.5px;color:#96703f;min-height:19px;letter-spacing:.06em}
+.v4-cal-week,.v4-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.v4-cal-week{font-size:11px;color:#a07c4e;padding:5px 0 3px;border-bottom:1px solid #c9a86a44}
+.v4-cal-grid{flex:1;align-content:space-evenly}
+.v4-cal-grid button{position:relative;background:none!important;border:0!important;padding:3px 0!important;font:500 14.5px/1.25 "Songti SC","STSong",serif;color:#5d4630;border-radius:50%;min-height:0}
+.v4-cal-grid button.other{opacity:.32}
+.v4-cal-grid button.today{box-shadow:inset 0 0 0 1.6px #b8543f;color:#a03d2a;font-weight:700}
+.v4-cal-grid button.selected{background:#b88e5633!important}
+.v4-cal-grid button i{position:absolute;left:50%;bottom:0;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#b8543f}
+.v4-cal-grid.flip-next{animation:v4-flip-next .55s cubic-bezier(.3,.6,.4,1)}
+.v4-cal-grid.flip-prev{animation:v4-flip-prev .55s cubic-bezier(.3,.6,.4,1)}
+@keyframes v4-flip-next{0%{transform:perspective(700px) rotateX(0);opacity:1}45%{transform:perspective(700px) rotateX(-72deg);opacity:.25}100%{transform:perspective(700px) rotateX(0);opacity:1}}
+@keyframes v4-flip-prev{0%{transform:perspective(700px) rotateX(0);opacity:1}45%{transform:perspective(700px) rotateX(72deg);opacity:.25}100%{transform:perspective(700px) rotateX(0);opacity:1}}
+.v4-cal-form{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center;padding:0 14px}
+.v4-cal-form input[type="text"]{flex:1 1 130px;width:auto!important;min-width:0;background:#f7ecd9!important;color:#4a3823!important;border:1px solid #c9a86a66;border-radius:9px;padding:8px 11px;font-size:14px}
+.v4-cal-form input[type="date"]{width:auto!important;flex:0 1 150px;background:#f7ecd9!important;color:#4a3823!important;border:1px solid #c9a86a66;border-radius:9px;padding:7px 8px;font-size:13px}
+.v4-cal-form input[type="checkbox"]{width:18px!important;height:18px;accent-color:#b88e56;flex:0 0 auto}
+.v4-cal-form label.yearly{display:flex;align-items:center;gap:4px;color:#f1e2c4;font-size:13px;text-shadow:0 1px 6px #000a}
+#objectBody .v4-cal-form button{min-height:36px;padding:6px 14px!important;border-radius:18px;border:1px solid #e9c98f88!important;background:rgba(184,142,86,.88)!important;color:#fff6e2;font-size:13px}
+.v4-event-list{width:min(520px,94vw);display:flex;flex-direction:column;gap:6px}
+.v4-event{display:flex;align-items:center;gap:10px;background:rgba(247,236,217,.92);color:#5d4630;border-radius:10px;padding:8px 13px;font-family:"Songti SC","STSong",serif;box-shadow:0 4px 14px rgba(20,10,4,.3)}
+.v4-event b{font-size:15px}
+.v4-event small{opacity:.7}
+.v4-event .days{margin-left:auto;color:#a03d2a;font-weight:700;white-space:nowrap}
+#objectBody .v4-event button{background:none!important;border:0!important;color:#96703f;font-size:16px;padding:2px 4px!important;min-height:0}
+
+/* 书架近景 */
+.v4-shelf-books{position:absolute;inset:0;z-index:3}
+.v4-shelf-row{position:absolute;left:21%;width:58%;display:flex;align-items:flex-end;gap:2.5%}
+.v4-spine{position:relative;flex:0 0 auto;border-radius:3px 3px 1px 1px;cursor:pointer;box-shadow:inset -3px 0 rgba(0,0,0,.28),inset 2px 0 rgba(255,255,255,.14),0 3px 6px rgba(20,10,4,.35);display:flex;align-items:flex-start;justify-content:center;padding-top:9px;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.v4-spine span{writing-mode:vertical-rl;font:600 12.5px/1.2 "Songti SC","STSong",serif;letter-spacing:.18em;color:#f7ecd9;text-shadow:0 1px 3px rgba(0,0,0,.45);max-height:88%;overflow:hidden}
+.v4-spine::before,.v4-spine::after{content:'';position:absolute;left:12%;right:12%;height:2px;background:rgba(233,201,143,.75)}
+.v4-spine::before{top:6px}.v4-spine::after{bottom:6px}
+.v4-spine.pulled{transform:translateY(-16%) rotate(-3deg);transition:transform .45s cubic-bezier(.3,.7,.3,1)}
+.v4-spine.dragging-book{z-index:9;opacity:.92;box-shadow:0 14px 22px rgba(20,10,4,.5)}
+.v4-book-open{position:absolute;left:9%;right:9%;top:16%;z-index:7;background:linear-gradient(90deg,#efe2c8,#faf2de 12%,#faf2de 88%,#efe2c8);border-radius:6px;box-shadow:0 18px 44px rgba(20,10,4,.55);color:#5d4630;padding:20px 22px 16px;font-family:"Songti SC","STSong",serif;animation:v4-book-in .5s cubic-bezier(.3,.7,.3,1)}
+@keyframes v4-book-in{from{opacity:0;transform:translateY(26px) rotateX(24deg)}to{opacity:1;transform:none}}
+.v4-book-open h3{margin:0 0 4px;font-size:20px;letter-spacing:.1em;text-align:center}
+.v4-book-open .v4-book-sub{text-align:center;font-size:12px;color:#96703f;margin-bottom:12px;letter-spacing:.2em}
+.v4-book-open textarea{width:100%;min-height:118px;background:repeating-linear-gradient(180deg,transparent 0 27px,#c9a86a33 27px 28px);border:0;resize:vertical;font:400 15px/28px "Songti SC","STSong",serif;color:#4a3823;padding:0 2px}
+.v4-book-open .row{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+#objectBody .v4-book-open button{min-height:36px;padding:6px 15px!important;border-radius:18px;border:1px solid #b88e5677!important;background:#fff8ea!important;color:#7a5c33;font-size:13px}
+#objectBody .v4-book-open button.primary{background:rgba(184,142,86,.92)!important;color:#fff6e2}
+.v4-book-open input[type="text"]{width:100%;background:transparent;border:0;border-bottom:1px solid #c9a86a66;font:600 18px/1.5 "Songti SC","STSong",serif;color:#4a3823;text-align:center;padding:4px}
+
+/* 饮品近景与自己泡 */
+.v4-liquid{position:absolute;transform:translate(-50%,-50%);border-radius:50%;z-index:2;pointer-events:none;transition:background .6s,opacity .6s,transform .8s}
+.v4-cup-tint{position:absolute;z-index:1;pointer-events:none;border-radius:12% 12% 42% 42%/8% 8% 30% 30%;mix-blend-mode:multiply;transition:background .6s,opacity .6s}
+.v4-brew-steam{position:absolute;z-index:3;width:26%;height:30%;transform:translate(-50%,-100%);pointer-events:none;opacity:0;transition:opacity .6s}
+.v4-brew-steam i{position:absolute;bottom:0;width:20%;height:100%;border-left:2.5px solid rgba(242,236,222,.8);border-radius:50%;filter:blur(1.2px);animation:steam 3s infinite ease-out}
+.v4-brew-steam i:nth-child(2){left:40%;animation-delay:1s}
+.v4-brew-steam i:nth-child(3){left:74%;animation-delay:1.8s}
+.v4-stage.hot .v4-brew-steam{opacity:.95}
+.v4-stage.hot.steam-strong .v4-brew-steam{opacity:1;transform:translate(-50%,-100%) scale(1.22)}
+.v4-props{position:absolute;left:0;right:0;bottom:8%;z-index:6;display:flex;justify-content:center;align-items:flex-end;gap:4%}
+#objectBody .v4-prop{background:none!important;border:0!important;padding:0!important;position:relative;cursor:pointer;transition:transform .3s,opacity .3s,filter .3s}
+.v4-prop img{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 9px rgba(20,10,4,.5));pointer-events:none}
+.v4-prop small{position:absolute;left:50%;top:-19px;transform:translateX(-50%);white-space:nowrap;font-size:11px;color:#f6ebd5;text-shadow:0 1px 6px #000c;letter-spacing:.08em}
+.v4-prop.dim{opacity:.42;filter:saturate(.6)}
+.v4-prop.active{transform:translateY(-7px) scale(1.07)}
+.v4-prop.active::after{content:'';position:absolute;inset:-9%;border-radius:50%;background:radial-gradient(circle,rgba(255,205,130,.4),transparent 68%);z-index:-1;animation:v4-prop-pulse 1.6s infinite ease-in-out}
+@keyframes v4-prop-pulse{50%{opacity:.45}}
+.v4-prop.working{animation:v4-prop-work .5s infinite ease-in-out alternate}
+@keyframes v4-prop-work{from{transform:translateY(-7px) rotate(-2.4deg)}to{transform:translateY(-11px) rotate(2.4deg)}}
+.v4-pour-stream{position:absolute;z-index:4;width:3px;border-radius:2px;background:linear-gradient(180deg,rgba(235,245,250,.15),rgba(235,245,250,.85));transform-origin:top center;opacity:0;pointer-events:none}
+.v4-pour-stream.on{opacity:1;animation:v4-stream .35s infinite linear}
+@keyframes v4-stream{50%{transform:scaleX(.65)}}
+.v4-falling{position:absolute;z-index:4;pointer-events:none;opacity:0}
+.v4-falling i{position:absolute;width:5px;height:8px;border-radius:50%;background:#5d7a3a}
+.v4-falling.beans i{background:#4a2c17;border-radius:50%}
+.v4-falling.on{opacity:1}
+.v4-falling.on i{animation:v4-fall .85s ease-in infinite}
+@keyframes v4-fall{0%{transform:translateY(0) rotate(0);opacity:0}18%{opacity:1}100%{transform:translateY(64px) rotate(160deg);opacity:0}}
+.v4-stir-spoon{position:absolute;z-index:4;width:34%;pointer-events:none;opacity:0;transform-origin:82% 72%}
+.v4-stir-spoon.on{opacity:1;animation:v4-stir 1.15s infinite ease-in-out}
+@keyframes v4-stir{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(13deg) translateY(3%)}}
+.v4-foam{position:absolute;z-index:3;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;opacity:0;transition:opacity .7s;background:radial-gradient(circle at 38% 42%,rgba(255,250,238,.95) 0 12%,transparent 13%),radial-gradient(circle at 58% 55%,rgba(255,250,238,.9) 0 9%,transparent 10%),radial-gradient(circle at 47% 63%,rgba(255,250,238,.85) 0 7%,transparent 8%),radial-gradient(ellipse,rgba(246,230,205,.55),transparent 72%)}
+.v4-stage.foamy .v4-foam{opacity:1}
+.v4-brew-dots{display:flex;gap:7px;justify-content:center}
+.v4-brew-dots i{width:7px;height:7px;border-radius:50%;background:#e9c98f44;transition:background .4s,transform .4s}
+.v4-brew-dots i.done{background:#e9c98f}
+.v4-brew-dots i.now{background:#fff0d2;transform:scale(1.35)}
+
+/* 盆栽浇水 */
+.v4-plant-stage .v4-plant-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 90%;transition:transform .8s cubic-bezier(.3,.7,.3,1)}
+#desk.night .v4-plant-stage .v4-plant-img{filter:brightness(.8) saturate(.9)}
+.v4-plant-stage.shaking .v4-plant-img{animation:v4-leaf-shake .9s ease-in-out}
+@keyframes v4-leaf-shake{0%,100%{transform:scale(var(--grow,1))}25%{transform:scale(var(--grow,1)) rotate(-1.1deg)}55%{transform:scale(var(--grow,1)) rotate(.9deg)}80%{transform:scale(var(--grow,1)) rotate(-.4deg)}}
+.v4-water-drops{position:absolute;z-index:4;pointer-events:none;opacity:0}
+.v4-water-drops i{position:absolute;width:4px;height:9px;border-radius:50% 50% 60% 60%;background:linear-gradient(180deg,rgba(210,235,250,.25),rgba(190,225,250,.95))}
+.v4-water-drops.on{opacity:1}
+.v4-water-drops.on i{animation:v4-drop .8s ease-in infinite}
+@keyframes v4-drop{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(88px);opacity:0}}
+.v4-kettle-btn{position:absolute;right:5%;bottom:6%;width:27%;z-index:6}
+.v4-kettle-btn img{transform:rotate(-16deg);transform-origin:78% 30%}
+.v4-kettle-btn.pouring img{animation:v4-kettle-tilt 1s ease-in-out}
+@keyframes v4-kettle-tilt{0%,100%{transform:rotate(-16deg)}35%,75%{transform:rotate(-38deg) translateY(-4%)}}
+.v4-kettle-btn[disabled]{opacity:.4;filter:saturate(.5)}
+.v4-water-meter{display:flex;gap:6px;justify-content:center;align-items:center;color:#f6ebd5d9;font-size:12.5px;text-shadow:0 1px 8px #0009}
+.v4-water-meter i{width:9px;height:12px;border-radius:50% 50% 60% 60%;border:1.4px solid #bcd9ea;background:transparent}
+.v4-water-meter i.full{background:linear-gradient(180deg,#cfe9f7,#7fb6d9)}
+@media(prefers-reduced-motion:reduce){.v4-cal-grid.flip-next,.v4-cal-grid.flip-prev,.v4-prop.working,.v4-plant-stage.shaking .v4-plant-img{animation:none}}
+/* 近景舞台高度收进一屏，盆栽选择器不被通用按钮样式撑大 */
+.v4-plant-stage{width:min(100%,calc(54dvh * .8))}
+#objectBody .v4-view .v3-plant-picker{display:flex;gap:10px;justify-content:center}
+#objectBody .v4-view .v3-plant-picker button{width:62px!important;flex:0 0 62px;padding:0!important}
+#objectBody .v4-view .v3-plant-picker button img{width:100%;height:50px!important;object-fit:cover}
+.v4-stage{margin-inline:auto}
+#objectSurface[data-object="calendar"] .v4-stage{width:min(100%,calc(50dvh * .8))}
+#objectSurface[data-object="tea"] .v4-stage{width:min(100%,calc(60dvh * .8))}
+#objectSurface[data-object="bookshelf"] .v4-stage{width:min(100%,calc(60dvh * .8))}
+#objectSurface[data-object="lamp"] .v4-stage{width:min(100%,calc(66dvh * .8))}
+#objectBody .v4-view .v3-plant-picker button{min-width:0!important;max-width:62px}
+#objectBody .v4-view .v3-plant-picker button img{max-width:100%}
+.v4-figure{min-width:0}
+/* DeskSill/Focus Room 风格校准：疏朗桌面、磨砂半透明小卡、克制 UI */
+#deskTimerChip{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 72px);transform:translateX(-50%);z-index:6;display:none;align-items:center;gap:8px;padding:8px 16px;border-radius:16px;background:rgba(38,34,30,.42);border:1px solid rgba(255,240,214,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff3da;font:300 19px/1.1 Georgia,serif;letter-spacing:.08em;font-variant-numeric:tabular-nums;box-shadow:0 8px 24px rgba(10,6,3,.35);cursor:pointer}
+#deskTimerChip.show{display:flex}
+#deskTimerChip small{font:400 11px/1.2 system-ui;letter-spacing:.14em;opacity:.78}
+#desk.focused #deskTimerChip{opacity:0;pointer-events:none}
+.v3-focus-clock{left:50%!important;right:auto!important;transform:translateX(-50%);padding:10px 22px 8px;border-radius:18px;background:rgba(38,34,30,.38);border:1px solid rgba(255,240,214,.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.v4-plant-picker{display:flex;gap:10px;justify-content:center}
+.v4-plant-picker button{width:62px;flex:0 0 62px;min-width:0;max-width:62px;padding:0;border:1px solid rgba(234,211,183,.35);background:rgba(43,33,24,.72);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:3px;color:#f1e4cb;font-size:12px}
+.v4-plant-picker button img{width:100%;height:50px;object-fit:cover;object-position:center 30%;display:block}
+.v4-plant-picker button span{padding-bottom:5px}
+.v4-plant-picker button.current{border-color:#e9c98f;box-shadow:0 0 0 1px rgba(233,201,143,.55)}
+#objectBody .v4-kettle-btn{position:absolute;right:4%;bottom:5%;width:86px;z-index:6}
+#objectBody .v4-kettle-btn:disabled{opacity:.45;cursor:default}
+#objectBody .v4-kettle-btn.pouring{transform:rotate(-16deg) translateY(-8px)}
+.v4-cal-paper{left:15%;top:16%;width:60%;height:60%}
+.v4-cal-head b{font-size:16px;white-space:nowrap;letter-spacing:.08em}
+.v4-cal-form input[type="checkbox"]{width:16px!important;height:16px!important;min-width:16px}
+#arrange:not([hidden]){position:fixed;top:calc(54px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;justify-content:center;flex-wrap:wrap;width:max-content;max-width:94vw;padding:5px;border-radius:20px;background:#241b18bf;color:#fff6de;backdrop-filter:blur(16px);z-index:999;border:1px solid #ffe8bd47}
+#arrange button{font:14px serif;color:inherit;background:none;padding:11px 8px;border:0}
+#arrange button:last-child{color:#ffd08a}
+#desk .sprite-hit{touch-action:none;min-height:38px}
+#desk .desk-sprite[hidden]{display:none!important}
+#desk .sprite-shadow{bottom:-4%;height:16%;left:2%;right:2%;transform:translateX(var(--cast));background:radial-gradient(ellipse,#210e05c9,transparent 70%)}
+.desk-sprite{filter:sepia(calc(.13 + var(--warm)*.19)) brightness(calc(.96 + var(--warm)*.14))}
+#desk .lifting .sprite-shadow{opacity:.48;bottom:-7%}
+#desk .hotspot:hover{background:transparent;box-shadow:none}
+#desk .hotspot:after{display:none}
+#desk #nightImage{filter:brightness(.59) saturate(.72) hue-rotate(8deg)}
+#desk .actual-tag{background:#f6ddae;color:#4a3326;height:6%;width:3.3%;box-shadow:1px 4px 6px #12060057}
+#desk .desk-sprite.lifting{z-index:90!important}

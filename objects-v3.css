@@ -1,0 +1,230 @@
+/* Original photograph-based object views, V3. All controls live in the scene.
+   The visual anchor is the existing V2 room, never an external overlay form. */
+#objectBody .v3-computer{padding-left:6px;padding-right:6px;}
+.v3-monitor{width:min(790px,95vw,calc(58dvh * 1.7));perspective:1200px}
+.v3-monitor .monitor-frame{aspect-ratio:1.66;padding:10px 10px 17px}
+.v3-monitor .monitor-display{background:radial-gradient(ellipse at 74% 35%,#d0a47a40,transparent 65%),linear-gradient(136deg,#151e35,#234e66 42%,#47697c 71%,#bd8b60);box-shadow:inset 0 0 48px #14203366}
+#desk.night .v3-monitor .monitor-display{background:radial-gradient(ellipse at 78% 42%,#49607f30,transparent 70%),linear-gradient(136deg,#111c30,#1b3249 56%,#3b5666)}
+.v3-menu{position:absolute;left:0;right:0;top:0;height:11%;padding:0 4%;display:flex;align-items:center;justify-content:space-between;background:#0d21354d;font:500 clamp(10px,1.7vw,15px)/1.1 system-ui;color:#f4efdf;letter-spacing:.03em;}
+.v3-menu>span:first-child{font-weight:600;letter-spacing:.12em}
+.v3-desktop-apps{position:absolute;left:5%;top:18%;bottom:16%;display:flex;align-items:flex-start;flex-direction:column;gap:clamp(6px,1.4vw,12px);justify-content:center}
+.v3-app{display:flex;flex-direction:column;align-items:center;gap:4px;font:500 clamp(11px,1.3vw,14px)/1.2 system-ui;color:#f6efdc;text-shadow:0 1px 3px #112239!important;padding:0!important;min-width:0}
+.v3-app-icon{display:grid;place-items:center;width:clamp(32px,5.4vw,56px);height:clamp(32px,5.4vw,56px);border-radius:24%;box-shadow:0 3px 7px #101b2880,inset 0 1px #ffffff60;background:linear-gradient(145deg,#c8ba92,#8e8c72);transition:transform .2s;}
+.v3-app:hover .v3-app-icon,.v3-dock-icon:hover .v3-app-icon{transform:translateY(-3px)}
+.v3-app-icon svg,.v3-window-icon svg{width:70%;height:70%;fill:none;stroke:#fff4d6;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.game .v3-app-icon,.v3-window-icon.game{background:linear-gradient(140deg,#dfb678,#b66c46)}
+.chat .v3-app-icon,.v3-window-icon.chat{background:linear-gradient(140deg,#a9cac2,#427c79)}
+.works .v3-app-icon,.v3-window-icon.works{background:linear-gradient(140deg,#bccfe8,#6c86a4)}
+.v3-desktop-time{position:absolute;left:30%;right:5%;top:29%;font:300 clamp(35px,6.8vw,80px)/1.1 Georgia,serif;color:#fcf0e0;letter-spacing:.04em;text-align:center;text-shadow:0 2px 14px #10283980;}
+.v3-desktop-time small{display:block;font:400 clamp(11px,1.5vw,16px)/2 system-ui;letter-spacing:.11em}
+.v3-dock{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);display:flex;align-items:center;gap:clamp(8px,1.3vw,13px);padding:5px 9px;background:#dbe3f02a;backdrop-filter:blur(8px);border:1px solid #ffffff24;border-radius:15px;}
+.v3-dock-icon{padding:0!important;min-height:0!important;}
+.v3-dock-icon .v3-app-icon{width:clamp(25px,3.9vw,43px);height:clamp(25px,3.9vw,43px)}
+.v3-screen-window{position:absolute;inset:15% 14% 18%;overflow:hidden;border-radius:9px;background:#ecede9e9;color:#3c4644;box-shadow:0 7px 30px #10203075;display:flex;flex-direction:column;align-items:stretch;animation:v3-open-app .22s ease both}
+.v3-screen-window header{display:flex;justify-content:space-between;align-items:center;background:#dfe4e1;padding:3px 10px;min-height:24px;font:500 11px system-ui;color:#52625d}
+.v3-screen-window header button{font:700 17px/1 system-ui;padding:3px 6px!important;color:#52625d;min-width:24px}
+.v3-screen-window>div{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;text-align:center;padding:4px 12px;min-height:0}
+.v3-window-icon{border-radius:20%;width:clamp(27px,5vw,50px);aspect-ratio:1;display:grid;place-items:center}
+.v3-screen-window h3{font:500 clamp(14px,1.9vw,18px) system-ui;margin:0;color:#40534e}
+.v3-screen-window p{font:400 clamp(11px,1.3vw,14px) system-ui;margin:0;color:#52625d}
+@keyframes v3-open-app{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+#objectBody .v3-focus-view,#objectBody .v3-rabbit-view{padding:0;gap:0;justify-content:center}
+#objectBody .v3-focus-view::before,#objectBody .v3-rabbit-view::before{display:none}
+.v3-focus-stage{width:min(490px,94vw);display:flex;flex-direction:column;align-items:center;gap:8px}
+.v3-candle-photo,.v3-rabbit-figure{margin:0;position:relative;}
+.v3-photo-frame{position:relative;width:min(470px,89vw,calc(61dvh * .667));aspect-ratio:2/3;border-radius:8px;overflow:hidden;isolation:isolate;box-shadow:0 14px 50px #080a0c85;background:#241c18}
+.v3-focus-image{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;}
+.v3-focus-clock{position:absolute;z-index:2;left:0;right:0;top:5.5%;text-align:center;color:#fff1d8;font:300 clamp(32px,9vw,52px)/1 Georgia,serif;letter-spacing:.07em;font-variant-numeric:tabular-nums;text-shadow:0 3px 18px #161b25}
+.v3-focus-caption{position:absolute;z-index:2;top:14%;left:2%;right:2%;text-align:center;color:#fff8e9b9;font:400 12px/1.2 system-ui;text-shadow:0 2px 5px #171923}
+.v3-candle-target,.v3-glass-target{position:absolute;padding:0!important;background:none!important;border:none!important;min-width:0;min-height:0;display:block;overflow:visible;box-shadow:none!important}
+.v3-candle-target{left:12%;top:36%;width:36%;height:58%;}
+.v3-timer-track{display:block;position:absolute;left:50%;top:27%;width:2px;pointer-events:none;}
+.v3-candle-flame{position:absolute;left:50%;bottom:100%;transform-origin:bottom center;transform:translateX(-50%);width:clamp(7px,2vw,12px);height:clamp(17px,4.7vw,27px);opacity:0;border-radius:50% 50% 44% 44%/62% 55% 45% 38%;background:radial-gradient(ellipse at 50% 80%,#f8f1be 0%,#fff3a9 25%,#ffd667 44%,#eaa44b 58%,transparent 78%);filter:drop-shadow(0 -1px 9px #ffbe6480);}
+.v3-timer-track.lit .v3-candle-flame{opacity:1;animation:v3-flame .9s infinite ease-in-out alternate}
+@keyframes v3-flame{from{transform:translateX(-50%) rotate(-4deg) scaleX(.88)}to{transform:translateX(-50%) rotate(3deg) scaleY(1.13)}}
+.v3-ambient-glow{position:absolute;inset:0;mix-blend-mode:screen;background:radial-gradient(circle at 30% 52%,#fbad463b,transparent 32%);opacity:0;pointer-events:none}
+.burning .v3-ambient-glow{opacity:1;animation:v3-breathe-glow 2.5s infinite alternate}
+@keyframes v3-breathe-glow{to{opacity:.55}}
+.v3-glass-target{left:47%;top:40%;width:47%;height:54%;}
+.v3-hourglass{position:absolute;inset:0;pointer-events:none;}
+.v3-upper-mask,.v3-lower-mask{position:absolute;left:30%;width:39%;height:32%;overflow:hidden;clip-path:polygon(0 0,100% 0,96% 30%,75% 58%,52% 100%,48% 100%,24% 58%,5% 30%)}
+.v3-upper-mask{top:18%}
+.v3-lower-mask{bottom:18%;clip-path:polygon(47% 0,53% 0,72% 35%,94% 68%,100% 100%,0 100%,5% 65%,25% 35%)}
+.v3-sand{position:absolute;bottom:0;left:0;right:0;border-radius:50% 50% 0 0/5px 5px 0 0;background:repeating-radial-gradient(circle at 20% 20%,#bb8648a6 0 .6px,#d0a26b 1px 1.3px,#b17c3f 1.5px 2px);box-shadow:inset 4px 0 12px #5a391c55,inset -4px 0 12px #e3b97775;opacity:.83;transition:height .65s linear}
+.v3-falling-sand{position:absolute;top:49%;height:30%;left:49.5%;width:1px;opacity:0;background:repeating-linear-gradient(180deg,#ead4a3 0 2px,transparent 3px 6px);background-size:100% 12px}
+.v3-hourglass.running .v3-falling-sand{opacity:.9;animation:v3-sand .22s linear infinite}
+@keyframes v3-sand{to{background-position:0 12px}}
+.v3-focus-options{display:flex;gap:9px;flex-wrap:wrap;align-items:center;justify-content:center;max-width:100%;}
+.v3-focus-options .obj-duration{margin:0;gap:5px;display:flex;align-items:center}
+.v3-focus-options .obj-duration button{padding:6px 8px!important;}
+.v3-focus-ritual{border:1px solid #ead3b74d!important;color:#f6dfbe;padding:6px 12px!important;border-radius:20px;background:#4e4131a6}
+.v3-focus-options .focus-record{max-height:87px;overflow:auto;width:100%;margin:0;padding:0;text-align:center}
+.v3-rabbit-figure{width:min(485px,92vw,calc(70dvh * .667));display:flex;flex-direction:column;align-items:center;gap:9px}
+.v3-rabbit-touch{padding:0!important;border:0!important;background:none!important;display:block;width:100%;aspect-ratio:2/3;position:relative;overflow:hidden;border-radius:8px;box-shadow:0 14px 50px #080a0c85;isolation:isolate;cursor:pointer}
+.v3-rabbit-touch>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.v3-rabbit-ear{position:absolute;inset:0;clip-path:polygon(19% 58%,25% 51%,37% 56%,35% 77%,23% 78%,15% 70%);background:url('assets/v3-rabbit.webp') 0 0/100% 100%;transform-origin:34% 54%;pointer-events:none}
+.v3-rabbit-touch.petted .v3-rabbit-ear{animation:v3-ear-twitch 1.1s cubic-bezier(.4,.25,.3,.8)}
+@keyframes v3-ear-twitch{0%,100%{transform:none}25%{transform:rotate(-2deg) translate(-.45%,.2%)}60%{transform:rotate(.9deg)}}
+.v3-rabbit-caress{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 45% 55%,#fff1c22a,transparent 23%);opacity:0}
+.v3-rabbit-touch.petted .v3-rabbit-caress{animation:v3-caress .8s ease-out}
+@keyframes v3-caress{35%{opacity:1}100%{opacity:0}}
+.v3-rabbit-figure figcaption{color:#f6ebd5b3;font-size:13px;}
+.v3-drag-clip{touch-action:none;cursor:grab;pointer-events:auto!important;padding:6px 5px}
+.v3-grabbed{z-index:9!important;transform:translate(var(--drag-x,0),var(--drag-y,0)) rotate(var(--tilt,0deg))!important;transition:none!important;cursor:grabbing;filter:drop-shadow(0 9px 9px #0007)}
+.v3-grabbed .v3-drag-clip{cursor:grabbing}
+@media(max-width:620px){
+ .v3-monitor{width:95vw}
+ .v3-monitor .monitor-frame{padding:6px 6px 12px}
+ .v3-desktop-apps{top:17%;bottom:7%;left:5%;gap:3px}
+ .v3-app{gap:1px;font-size:9px}
+ .v3-app-icon{width:clamp(25px,8.2vw,35px);height:clamp(25px,8.2vw,35px)}
+ .v3-dock-icon .v3-app-icon{width:25px;height:25px}
+ .v3-dock{padding:4px 8px;bottom:3%;gap:7px;border-radius:10px}
+ .v3-desktop-time{top:25%;font-size:38px}
+ .v3-menu{font-size:10px}
+ .v3-focus-stage{gap:5px}
+ .v3-photo-frame{width:min(89vw,calc((100dvh - 214px) * .667))}
+ .v3-focus-clock{top:5.5%;font-size:37px}
+ .v3-focus-caption{font-size:11px;}
+ .v3-focus-options .obj-duration button{padding:5px 6px!important;font-size:12px}
+ .v3-rabbit-figure{width:min(93vw,calc((100dvh - 165px)*.667));}
+}
+@media(prefers-reduced-motion:reduce){.v3-rabbit-touch.petted .v3-rabbit-ear,.v3-timer-track.lit .v3-candle-flame,.v3-hourglass.running .v3-falling-sand,.burning .v3-ambient-glow{animation:none}}
+/* Measured from the generated 1024×1536 photograph, not guessed: the wick is
+   centered at x=279 px/y=348 px and the glass neck at 740 px/y=896 px. */
+.v3-candle-target{left:9%;top:22.65%;width:41%;height:60%;}
+.v3-timer-track{left:44.45%;top:0;}
+.v3-ambient-glow{background:radial-gradient(circle at 27.25% 22.65%,#fbad4647,transparent 25%)}
+.v3-glass-target{left:56%;top:36.3%;width:32%;height:45.7%}
+.v3-upper-mask,.v3-lower-mask{left:18%;width:65%;height:33%}
+.v3-upper-mask{top:13%}
+.v3-lower-mask{bottom:10%;height:41%}
+.v3-falling-sand{top:48%;height:35%;left:50.8%}
+.v3-upper-mask>.v3-sand{transform-origin:bottom;transform:scaleY(.43)}
+.v3-lower-mask>.v3-sand{transform-origin:bottom;transform:scaleY(.30)}
+.v3-rabbit-ear{clip-path:polygon(20.5% 71.5%,22.5% 64%,33% 53.7%,42.1% 46%,49.3% 46.7%,46% 55%,42.9% 63.5%,40.5% 68.9%,32% 72.5%,27% 74.1%,23% 73.7%);transform-origin:46% 47%;}
+/* A pixel-aligned empty-candle photo plus the real wax cutout from its original
+   photograph. Scale only the wax around its bottom so the brass never distorts. */
+.v3-photo-frame{--wax-ratio:1}
+.v3-wax{position:absolute;inset:0;background:url('assets/v3-focus.webp') 0 0/100% 100%;clip-path:polygon(26.6% 22.6%,27.8% 22.6%,28.4% 25.3%,29.9% 27%,31% 28.5%,31.6% 67.05%,30.3% 67.4%,25.2% 67.45%,23.1% 67.13%,23.6% 28.5%,24.8% 27%,26.1% 25.2%);transform:scaleY(var(--wax-ratio));transform-origin:27.2% 67.42%;transition:transform .65s linear;pointer-events:none}
+.v3-candle-target{top:0;height:100%}
+.v3-timer-track{top:calc(67.42% - 44.82% * var(--wax-ratio));}
+.v3-focus-stage:not(.burning) .v3-upper-mask>.v3-sand{height:0!important}
+.v3-focus-stage:not(.burning) .v3-lower-mask>.v3-sand{height:100%!important}
+/* Lower the background exposure with the desk's night switch while preserving
+   warm brass and plush texture in the still photograph. */
+#desk.night .v3-focus-image,#desk.night .v3-wax,#desk.night .v3-rabbit-touch>img,#desk.night .v3-rabbit-ear{filter:brightness(.74) saturate(.82);}
+
+/* Mobile: physical close-ups occupy the scene, without a floating picture-card
+   perimeter. Keep the complete objects and their animation coordinates intact. */
+@media(max-width:620px){
+ #objectSurface[data-object="rabbit"] .object-body,
+ #objectSurface[data-object="candle"] .object-body{padding-inline:0}
+ #objectBody .v3-focus-view,#objectBody .v3-rabbit-view{max-width:none;width:100%;border-radius:0}
+ .v3-focus-stage{width:100%;gap:9px}
+ .v3-photo-frame{width:min(100vw,calc((100dvh - 205px)*.667));border-radius:0;box-shadow:none}
+ .v3-rabbit-figure{width:min(100vw,calc((100dvh - 140px)*.667));gap:13px}
+ .v3-rabbit-touch{border-radius:0;box-shadow:none;mask-image:linear-gradient(180deg,transparent,black 4%,black 94%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,black 4%,black 94%,transparent)}
+ .v3-candle-photo{mask-image:linear-gradient(180deg,transparent,black 4%,black 95%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,black 4%,black 95%,transparent)}
+ .v3-focus-options .obj-duration button{font-size:13px;color:#f6e6cd!important;min-height:38px}
+ .v3-focus-ritual{min-height:40px}
+ .v3-focus-options .focus-record,.v3-rabbit-figure figcaption{color:#f6e7d0e6}
+}
+
+/* 2026-12-29 小乔选定：小灰灰与蜡烛沙漏近景换回 Muse 上一版照片
+   （灰兔一耳竖起一耳耷拉坐着；玻璃杯香薰蜡烛 + 黄铜沙漏金沙）。
+   以下只重测这两张照片的画框比例与坐标，V3 逻辑与控件不变。
+   蜡芯 x=40.1%、蜡面 y≈60.5%、蜡底 y≈86.5%；沙漏颈 x=75.5%、y≈57.5%。 */
+.v3-photo-frame{aspect-ratio:4/5;width:min(470px,89vw,calc(61dvh * .8))}
+.v3-wax{clip-path:polygon(39.7% 60.2%,40.6% 60.2%,41.2% 62.8%,54.5% 61.3%,55.6% 64%,55.6% 83.5%,53% 86.5%,26% 86.5%,23.8% 83.5%,23.8% 64%,25% 61.3%,39.2% 62.8%);transform-origin:40.1% 86.5%}
+.v3-candle-target{left:19%;width:42%}
+.v3-timer-track{left:50.2%;top:calc(86.5% - 26.3% * var(--wax-ratio))}
+.v3-ambient-glow{background:radial-gradient(circle at 40.1% 57%,#fbad4647,transparent 26%)}
+.v3-glass-target{left:60%;top:35%;width:32%;height:48%}
+.v3-upper-mask{left:18.8%;width:59.4%;top:10.4%;height:35.4%}
+.v3-lower-mask{left:17.2%;width:64%;bottom:10.4%;height:41.7%}
+.v3-falling-sand{left:48.4%;top:46.9%;height:29%}
+.v3-upper-mask>.v3-sand{transform:scaleY(.72)}
+.v3-lower-mask>.v3-sand{transform:scaleY(.38)}
+.v3-rabbit-figure{width:min(485px,92vw,calc(70dvh * .5625))}
+.v3-rabbit-touch{aspect-ratio:9/16}
+.v3-rabbit-ear{clip-path:polygon(60% 49.5%,66% 48.7%,73% 52%,79% 58%,81% 65%,78.5% 71%,72% 71.5%,66.5% 67%,63% 59%,60.5% 53%);transform-origin:62% 50%}
+.v3-rabbit-caress{background:radial-gradient(ellipse at 52% 55%,#fff1c22a,transparent 23%)}
+@media(max-width:620px){
+ .v3-photo-frame{width:min(100vw,calc((100dvh - 205px)*.8))}
+ .v3-rabbit-figure{width:min(100vw,calc((100dvh - 140px)*.5625))}
+}
+
+/* 盆栽换植物 + 四个抽屉（2026-12-29 小乔新增） */
+#plantSwap{position:absolute;z-index:2;pointer-events:none;background-size:cover;background-position:center 30%;-webkit-mask-image:radial-gradient(ellipse 64% 60% at 50% 47%,black 58%,transparent 96%);mask-image:radial-gradient(ellipse 64% 60% at 50% 47%,black 58%,transparent 96%)}
+#objectBody .v3-plant-view{padding:0;gap:0;justify-content:center}
+#objectBody .v3-plant-view::before{display:none}
+.v3-plant-figure{margin:0;width:min(470px,92vw,calc(62dvh * .8));display:flex;flex-direction:column;align-items:center;gap:10px}
+.v3-plant-touch{padding:0!important;border:0!important;background:none!important;display:block;width:100%;aspect-ratio:4/5;position:relative;overflow:hidden;border-radius:8px;box-shadow:0 14px 50px #080a0c85;cursor:pointer}
+.v3-plant-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.v3-plant-img.grow{animation:v3-plant-grow .9s cubic-bezier(.3,.7,.3,1) both;transform-origin:50% 88%}
+@keyframes v3-plant-grow{from{opacity:.25;transform:scale(.955) translateY(1.2%)}to{opacity:1;transform:none}}
+.v3-plant-touch .watering-drops{position:absolute;inset:0;pointer-events:none;opacity:0}
+.v3-plant-touch.watered .watering-drops{opacity:1}
+.v3-plant-figure figcaption{color:#f6ebd5d9;font-size:13px;text-shadow:0 1px 8px #0009}
+.v3-plant-picker{display:flex;gap:10px;justify-content:center}
+.v3-plant-picker button{padding:0!important;border:1px solid #ead3b733!important;background:#2b2118b8!important;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:3px;width:64px;color:#f1e4cb;font-size:12px}
+.v3-plant-picker button img{width:100%;height:52px;object-fit:cover;object-position:center 30%}
+.v3-plant-picker button span{padding-bottom:5px}
+.v3-plant-picker button.current{border-color:#e9c98f!important;box-shadow:0 0 0 1px #e9c98f88,0 6px 18px #0007}
+.v3-drawer-head{display:flex;gap:8px;align-items:center;justify-content:center;margin-bottom:4px}
+.v3-drawer-head input{background:#f7ecd9!important;color:#4a3823!important;border:1px solid #c9a86a66;border-radius:9px;padding:7px 12px;font:500 15px/1.2 "Songti SC","STSong",serif;text-align:center;width:min(210px,52vw)}
+@media(max-width:620px){
+ .v3-plant-figure{width:min(100vw,calc((100dvh - 235px)*.8));gap:9px}
+ .v3-plant-touch{border-radius:0;box-shadow:none;mask-image:linear-gradient(180deg,transparent,black 4%,black 95%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,black 4%,black 95%,transparent)}
+ .v3-plant-picker button{width:60px}
+}
+@media(prefers-reduced-motion:reduce){.v3-plant-img.grow{animation:none}}
+
+/* 茶杯近景（2026-12-29 小乔：粗陶杯不好看、椭圆暗角像望远镜）：
+   奶油白陶瓷杯全幅照片，与全景桌上同一只杯子，无椭圆遮罩。 */
+#plantSwap{-webkit-mask-image:radial-gradient(ellipse 62% 58% at 50% 48%,black 52%,transparent 82%);mask-image:radial-gradient(ellipse 62% 58% at 50% 48%,black 52%,transparent 82%)}
+#objectBody .v3-tea-view{padding:0;gap:0;justify-content:center}
+#objectBody .v3-tea-view::before{display:none}
+.v3-tea-figure{margin:0;width:min(470px,92vw,calc(62dvh * .8));display:flex;flex-direction:column;align-items:center;gap:10px}
+.v3-tea-touch{padding:0!important;border:0!important;background:none!important;display:block;width:100%;aspect-ratio:4/5;position:relative;overflow:hidden;border-radius:8px;box-shadow:0 14px 50px #080a0c85;cursor:pointer}
+.v3-tea-touch>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.v3-tea-touch .tea-steam{top:26%;left:24%;width:30%;height:32%}
+.v3-tea-figure figcaption{color:#f6ebd5d9;font-size:13px;text-shadow:0 1px 8px #0009}
+#desk.night .v3-tea-touch>img{filter:brightness(.78) saturate(.88)}
+@media(max-width:620px){
+ .v3-tea-figure{width:min(100vw,calc((100dvh - 165px)*.8));gap:9px}
+ .v3-tea-touch{border-radius:0;box-shadow:none;mask-image:linear-gradient(180deg,transparent,black 4%,black 95%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,black 4%,black 95%,transparent)}
+}
+/* 茶杯近景全幅铺满近景区，不留卡片边框与阴影。 */
+.v3-tea-figure{width:100vw;max-width:none}
+.v3-tea-touch{aspect-ratio:auto;height:min(74dvh,calc(100dvh - 150px));border-radius:0;box-shadow:none;mask-image:linear-gradient(180deg,transparent,black 4%,black 96%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,black 4%,black 96%,transparent)}
+.v3-tea-touch>img{object-position:38% center}
+@media(max-width:620px){.v3-tea-figure{width:100vw}.v3-tea-touch{height:min(76dvh,calc(100dvh - 140px))}}
+
+/* CD 机（2026-12-29 小乔选定）：写实胡桃木黄铜机身，唱片旋转，
+   播放/换碟/叠加/音量都在机器本体面板上；白噪音入口并入此处。 */
+#objectBody .v3-cd-view{padding:0;gap:0;justify-content:center}
+#objectBody .v3-cd-view::before{display:none}
+.v3-cd-figure{margin:0;width:min(560px,100vw);display:flex;flex-direction:column;align-items:center;gap:10px}
+.v3-cd-stage{position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;mask-image:linear-gradient(180deg,transparent,black 4%,black 96%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,black 4%,black 96%,transparent)}
+.v3-cd-stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#desk.night .v3-cd-stage>img{filter:brightness(.8) saturate(.9)}
+.v3-cd-disc{position:absolute;left:18.5%;top:29.2%;width:57%;aspect-ratio:1;border-radius:50%;transform:rotate(var(--cd-angle,0deg));background:radial-gradient(circle at 50% 50%,#c9a86a 0 4%,#efe3c2 4.5% 17%,#8f8a7c 17.5% 19%,transparent 19.5%),repeating-radial-gradient(circle at 50% 50%,#d8d5cc 0 1px,#b9bcbc 1px 2px,#cfd2d0 2px 3px),conic-gradient(from 210deg,#e8e6df,#aeb6ba 12%,#f2ead8 24%,#9fb0b8 38%,#e6e2d6 52%,#b4bcc0 66%,#f4ecd9 80%,#a8b2b8 92%,#e8e6df);box-shadow:inset 0 0 0 1px #6d6a5e88,inset 0 0 18px #5c665e55}
+.v3-cd-disc.spinning{animation:v3-cd-spin 3.6s linear infinite}
+@keyframes v3-cd-spin{from{transform:rotate(var(--cd-angle,0deg))}to{transform:rotate(calc(var(--cd-angle,0deg) + 360deg))}}
+.v3-cd-label{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30%;text-align:center;font-size:10px;letter-spacing:.08em;color:#7a5c33;line-height:1.35}
+.v3-cd-marker{position:absolute;left:50%;top:6%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#b88e56;box-shadow:0 0 4px #7a5c3388}
+.v3-cd-discs{position:absolute;left:20%;top:76.5%;width:48%;display:flex;gap:4px}
+#objectBody .v3-cd-discs button{flex:1;min-width:0;height:26px;padding:0!important;border-radius:13px;border:1px solid #e9c98f55!important;background:rgba(43,30,20,.55)!important;color:#f1e2c4;font-size:12px;letter-spacing:.06em;backdrop-filter:blur(3px)}
+#objectBody .v3-cd-discs button.current{background:rgba(184,142,86,.85)!important;color:#fff6e2;border-color:#e9c98f!important}
+.v3-cd-btn{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;padding:0!important;border:1px solid #e9c98f88!important;background:radial-gradient(circle at 35% 30%,#e8cf9e,#b88e56 55%,#8a6535)!important;color:#3d2c17;font-size:13px;box-shadow:0 2px 6px #1c100766,inset 0 1px 1px #fff3d488}
+.v3-cd-play{left:34%;top:85.5%;width:40px;height:40px;font-size:15px}
+.v3-cd-prev{left:24%;top:85.5%}
+.v3-cd-next{left:44%;top:85.5%}
+.v3-cd-vol-down{left:60%;top:85.5%;width:30px;height:30px;font-size:16px}
+.v3-cd-vol-up{left:81%;top:85.5%;width:30px;height:30px;font-size:15px}
+.v3-cd-knob-dot{position:absolute;left:71.5%;top:84.2%;width:34px;height:34px;transform:translate(-50%,-50%) rotate(var(--knob,48deg));pointer-events:none}
+.v3-cd-knob-dot::before{content:'';position:absolute;left:50%;top:1px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:#4a3519}
+.v3-cd-figure figcaption{color:#f6ebd5d9;font-size:13px;text-shadow:0 1px 8px #0009;text-align:center;padding:0 16px}
+@media(prefers-reduced-motion:reduce){.v3-cd-disc.spinning{animation-duration:14s}}
